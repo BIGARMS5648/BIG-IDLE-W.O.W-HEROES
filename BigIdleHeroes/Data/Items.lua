@@ -532,3 +532,5 @@ ns.FORGE_OPS = {
 		desc = "불멸 등급 이상 장비의 주문각인 홈에 주문서의 힘을 새깁니다." },
 }
 ns.FORGE_MAX = 100
+-- every gain of forge experience (smelting, fusing, crafting, materials) times this
+ns.FORGE_XP_RATE = 3

@@ -39,7 +39,7 @@ end
 function Forge.AddXP(n)
 	local f = ns.db.forge
 	if f.level >= ns.FORGE_MAX then return end
-	f.xp = f.xp + n * (1 + ns.Bonus("forgeExp") / 100)
+	f.xp = f.xp + n * ns.FORGE_XP_RATE * (1 + ns.Bonus("forgeExp") / 100)
 	local leveled = false
 	while f.level < ns.FORGE_MAX and f.xp >= Forge.Need(f.level) do
 		f.xp = f.xp - Forge.Need(f.level)
