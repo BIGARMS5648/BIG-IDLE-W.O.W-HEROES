@@ -30,7 +30,7 @@ World of Warcraft: Forever (TOC `## Interface: 16001`).
 ## Release title (for this file)
 
 ```
-BIG IDLE HEROES v1.2.0
+BIG IDLE HEROES v1.2.1
 ```
 
 ---
@@ -139,83 +139,12 @@ The add-on was renamed, and its folder is now `BigIdleHeroes`. To keep your prog
 
 ---
 
-## Changelog for this release (v1.2.0)
+## Changelog for this release (v1.2.1)
 
 ```
-Twelve stats
-- Every hero now has twelve stats in three groups:
-  Basic: Attack, Health, Armor, Attack & cast speed
-  Offense: Critical chance, Critical damage, Boss damage, Cooldown reduction
-  Defense: Damage taken reduction, Elemental resistance, Dodge,
-  Healing received
-- Gone: movement speed, block, absorb, lifesteal, regeneration, health on
-  hit and on kill, thorns, multistrike, school damage, healing done,
-  +all skill levels and the experience and gold gear stats. Talents, skill
-  buffs, spec stats and weapon types give one of the twelve instead.
-- Attack & cast speed runs skill cooldowns down as much faster as attacks.
-- Boss damage: more damage to stage, act and tower bosses.
-- One Elemental resistance for every element (up to 75%).
-- Healing received: heals and shields on the hero grow by it.
-- Heroes all walk at one pace.
-
-Healers
-- Healers heal (and shield) out of their Attack, and their heals can be
-  critical. Skill texts show the heal as a share of the hero's Attack.
-- The five healing specs were balanced against each other again.
-
-Gear
-- Random stats: weapons roll offense, armor rolls defense, accessories a
-  mix. Every random stat takes one of five evenly spaced whole values,
-  shown with its range.
-- Gear score: Cooldown reduction counts as much as your equipped skills
-  have cooldowns, and updates when you swap skills. Salvage protection also
-  keeps gear that would be better with every skill slot on a cooldown
-  skill.
-
-Gems, enchanting reagents and scrolls
-- 5 gem lines (ruby, sapphire, emerald, topaz, amethyst), 4 enchanting
-  lines and 4 scroll lines; every stat comes from three or four lines.
-- Values set grade by grade so one socket of any stat raises a hero about
-  as much as any other. Scrolls roll one of five values too.
-
-Skills
-- Every spec opens with a skill that fights or heals: Arms Charge,
-  Protection Paladin Seal of Righteousness, Assassination Garrote, Holy
-  Priest Lesser Heal, Feral Claw. Arcane gets Mana Shield (Arcane Missiles
-  first) and Guardian gets Bash in place of Thorns.
-
-Combat runes
-- The twenty combat runes now give the twelve stats, all as percentages
-  for every hero: Attack, Health, Armor, Attack & cast speed, Critical
-  chance, Critical damage, Boss damage, Cooldown reduction, Damage taken
-  reduction, Elemental resistance, Dodge and Healing received.
-- Every level is worth about the same for its gold price whatever stat it
-  gives, and the whole branch is about as strong as before. Cells, links,
-  levels and prices stay the same; the wave reduction rune is a stat rune
-  now. Runes you learned keep their levels.
-
-Experience and gold runes
-- The runes that gave a flat amount of experience or gold per kill, per
-  boss or per act boss now give +5% experience or +5% monster gold per
-  level, so they keep their worth at every stage.
-- Monsters give a little less experience and gold to make up for it:
-  learning the runes as you go, heroes level and gold comes in about as
-  fast as before.
-
-Balance
-- Monsters give more experience from the third act of Normal on, so heroes
-  reach the levels they did before the stat overhaul (most of all in Mythic
-  and Mythic+). The first two acts of Normal are unchanged.
-
-Screens
-- Hero screen, Stats: Basic, Offense and Defense, plus estimated damage per
-  second and how much physical damage your armor stops at the current
-  stage. The Cooldown reduction tooltip counts your cooldown skills.
-- Equipment screen: all twelve stats in the hero summary; scroll them with
-  the mouse wheel.
-
-Saves
-- Your gear, gems and materials move to the new stats: an old random stat
-  becomes the nearest new one where it sat in its range; gems take their
-  line's new stat; points in a replaced first skill go to the new skill.
+Forge
+- The forge levels much faster: every bit of forge experience (smelting,
+  fusing, crafting, materials) counts about 9.45 times. What used to take
+  the forge to level 30 now takes it to level 60, and about twice the level
+  all the way up.
 ```
