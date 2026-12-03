@@ -200,6 +200,27 @@ S.hero_res_tip = function()
 	end
 end
 S.hero_skills = function() local p = show("hero", { hero = db.party[2] }) p.sub = "skills" ns.Main.Refresh() end
+-- 설명 글자 크기 at 130%: the settings, a bag item beside the worn one,
+-- a skill of the list
+local function bigTips(fn)
+	return function()
+		db.ui.tipScale = 1.3
+		fn()
+		db.ui.tipScale = nil
+	end
+end
+S.options_tip130 = bigTips(function() show("options") end)
+S.equip_compare_tip130 = bigTips(function() S.equip_compare() end)
+S.hero_skill_tip130 = bigTips(function() S.hero_skill_tip() end)
+-- hovering a skill of the list: its description
+S.hero_skill_tip = function()
+	local p = show("hero", { hero = db.party[2] })
+	p.sub = "skills"
+	ns.Main.Refresh()
+	for _, row in ipairs(p.skRows) do
+		if row.sid and row:IsShown() then row.__scripts.OnEnter(row) return end
+	end
+end
 S.hero_tree = function() local p = show("hero", { hero = db.party[2] }) p.sub = "tree" ns.Main.Refresh() end
 S.hero_bench = function()
 	local id

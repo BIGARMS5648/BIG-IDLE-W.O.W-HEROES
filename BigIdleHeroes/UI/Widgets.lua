@@ -652,9 +652,16 @@ end
 -- compare: lines of a second tooltip shown beside the first (its line 2 the
 -- bigger one: line 1 says what it is), at its right, or at the owner's left
 -- when the screen has no room on the right
+-- the size of every tooltip's text (설정 > 설명 글자 크기): the tooltip is
+-- drawn at this scale, its text, width and socket icons together
+function UI.TipScale()
+	return ns.db and ns.db.ui and ns.db.ui.tipScale or 1
+end
+
 function UI.ShowTip(owner, lines, anchor, compare)
 	if not lines or #lines == 0 then return end
 	ensureTip()
+	tip:SetScale(UI.TipScale())
 	fill(tip, lines)
 	tip:ClearAllPoints()
 	if anchor == "TOP" then
@@ -668,6 +675,7 @@ function UI.ShowTip(owner, lines, anchor, compare)
 	tip:Show()
 	if compare and #compare > 0 then
 		cmp = cmp or newTip()
+		cmp:SetScale(UI.TipScale())
 		fill(cmp, compare, 2)
 		cmp:ClearAllPoints()
 		local right, screen = tip:GetRight(), UIParent:GetRight()
@@ -716,6 +724,11 @@ end
 -- the widget whose tooltip is up (nil when none is)
 function UI.TipOwner()
 	return tip and tip:IsShown() and tip.owner or nil
+end
+
+-- the tooltip's frame (nil before the first one is shown)
+function UI.TipFrame()
+	return tip
 end
 
 -- what the tooltip shows, line by line ("left  right"; for the checks)

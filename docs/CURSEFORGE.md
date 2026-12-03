@@ -113,6 +113,7 @@ Right-click the battle window to open the menu. Chat messages from the add-on st
 Open the menu, then **Settings**, to:
 
 - change window sizes and lock the battle window;
+- make the text of every tooltip (items, skills, runes, chests) bigger, up to 160%;
 - turn 3D models, druid forms and the moving scenery on or off;
 - set auto-salvage, sound and your faction.
 
@@ -147,4 +148,9 @@ Forge
   fusing, crafting, materials) counts about 9.45 times. What used to take
   the forge to level 30 now takes it to level 60, and about twice the level
   all the way up.
+
+Settings
+- Tooltip text size: Settings > Size makes every tooltip (items and the
+  worn piece beside them, skills, runes, chests) bigger, from 100% to 160%
+  in steps of ten. The whole tooltip grows with its text.
 ```

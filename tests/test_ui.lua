@@ -1317,6 +1317,26 @@ do
 		try("minimap drag stop", mb.__scripts.OnDragStop, mb)
 		if type(ns.db.ui.minimapAngle) ~= "number" then fail("dragging should store the button's angle") end
 	end
+	-- 설명 글자 크기: 100% to 160% in steps of ten, every tooltip drawn at it
+	do
+		local ts = op.screen.tipSize
+		if not ts then fail("the settings should have the tooltip text size") else
+			ns.db.ui.tipScale = nil
+			press("tooltip text bigger", ts.plus)
+			if ns.db.ui.tipScale ~= 1.1 or ts.value:GetText() ~= "110%" then fail("+ should make the tooltip text 110%: " .. tostring(ns.db.ui.tipScale)) end
+			for _ = 1, 8 do press("tooltip text bigger", ts.plus) end
+			if ns.db.ui.tipScale ~= 1.6 then fail("the tooltip text should stop at 160%: " .. tostring(ns.db.ui.tipScale)) end
+			ns.UI.ShowTip(ts, { { "글자 크기", nil, 1, 1, 1 } })
+			local tf = ns.UI.TipFrame()
+			if not (tf and math.abs(tf:GetEffectiveScale() - 1.6) < 1e-6) then fail("a tooltip should be drawn at the chosen text size") end
+			ns.UI.HideTip()
+			for _ = 1, 8 do press("tooltip text smaller", ts.minus) end
+			if ns.db.ui.tipScale ~= nil or ts.value:GetText() ~= "100%" then fail("- should bring the tooltip text back to 100% (kept as no setting)") end
+			ns.UI.ShowTip(ts, { { "글자 크기", nil, 1, 1, 1 } })
+			if math.abs(ns.UI.TipFrame():GetEffectiveScale() - 1) > 1e-6 then fail("at 100% a tooltip should be its own size") end
+			ns.UI.HideTip()
+		end
+	end
 	press("battle window back to default", op.screen.resetPos)
 	press("reset everything", op.game.reset)
 	local _, no = ns.UI.ConfirmButtons()

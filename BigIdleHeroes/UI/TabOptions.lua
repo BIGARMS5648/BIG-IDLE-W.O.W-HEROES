@@ -13,6 +13,12 @@ local GAP = 12
 local COL_W = (K.W - GAP) / 2      -- each panel
 local W = COL_W - 2 * K.PAD        -- a panel's inner width
 
+local function setTipScale(delta)
+	local s = U.clamp((ns.db.ui.tipScale or 1) + delta, 1, 1.6)
+	s = math.floor(s * 10 + 0.5) / 10
+	ns.db.ui.tipScale = s > 1 and s or nil
+end
+
 local function setMenuScale(delta)
 	local s = U.clamp((ns.db.ui.scale or 1) + delta, 0.6, 1.6)
 	ns.db.ui.scale = math.floor(s * 20 + 0.5) / 20
@@ -62,7 +68,13 @@ local function build(page)
 	sc.head = section(sc, -K.PAD, "크기")
 	sc.menu = stepper(sc, -38, function() setMenuScale(-0.05) Main.Refresh() end, function() setMenuScale(0.05) Main.Refresh() end)
 	sc.menu.label:SetText("메뉴 창 크기")
-	sc.head2 = section(sc, -84, "전투 창")
+	sc.tipSize = stepper(sc, -72, function() setTipScale(-0.1) Main.Refresh() end, function() setTipScale(0.1) Main.Refresh() end)
+	sc.tipSize.label:SetText("설명 글자 크기")
+	sc.tipSize:EnableMouse(true)
+	UI.Tip(sc.tipSize, function()
+		return UI.SimpleTip("설명 글자 크기", "아이템·기술·룬 등에 마우스를 올리면 뜨는 설명 창의 글자 크기입니다.")
+	end, "TOP")
+	sc.head2 = section(sc, -118, "전투 창")
 	sc.resetPos = sc.head2:AddTool(UI.Button(sc, 130, 22, "위치·크기 원래대로", function()
 		ns.Bar.ResetPosition()
 		Main.Refresh()
@@ -80,7 +92,7 @@ local function build(page)
 		UI.Check(sc, "전투 창 뒤에 지역의 나무·바위 모델 보기", function() return ns.db.opt.scenery ~= false end,
 			function(v) ns.db.opt.scenery = v and true or false end),
 	}
-	for i, c in ipairs(sc.checks) do c:SetPoint("TOPLEFT", sc, "TOPLEFT", K.PAD, -112 - (i - 1) * 26) end
+	for i, c in ipairs(sc.checks) do c:SetPoint("TOPLEFT", sc, "TOPLEFT", K.PAD, -146 - (i - 1) * 26) end
 	UI.Tip(sc.checks[4], function()
 		return UI.SimpleTip("3D 모델", "전투 창의 영웅·몬스터·우두머리·소환물·동료를 게임에 들어 있는 3D 모델로 보여 줍니다. 끄면 그림(또는 아이콘)으로 보여 줍니다.")
 	end, "TOP")
@@ -90,11 +102,11 @@ local function build(page)
 	UI.Tip(sc.checks[6], function()
 		return UI.SimpleTip("지역 배경", "전투 창 뒤에 지금 스테이지 지역의 나무·바위·폐허·풀을 게임에 들어 있는 3D 모델로 세워 둡니다. 파티가 다음 무리로 걸어갈 때 앞쪽 줄일수록 빨리 지나갑니다. 3D 모델 보기를 끄면 함께 꺼집니다.")
 	end, "TOP")
-	sc.howto = note(sc, K.PAD, -274, "• 전투 창은 왼쪽 버튼으로 끌어 옮깁니다.\n" ..
+	sc.howto = note(sc, K.PAD, -308, "• 전투 창은 왼쪽 버튼으로 끌어 옮깁니다.\n" ..
 		"• 오른쪽 아래 모서리를 끌면 크기가 바뀝니다 (모서리 우클릭: 원래 크기).\n" ..
 		"• 전투 창을 우클릭하면 메뉴가 열립니다.")
-	sc.head3 = section(sc, -338, "도움말")
-	sc.help = note(sc, K.PAD, -364, "")
+	sc.head3 = section(sc, -372, "도움말")
+	sc.help = note(sc, K.PAD, -398, "")
 
 	-- 오른쪽 --------------------------------------------------------------
 	local gm = UI.Panel(page, COL_W, K.H, "inset")
@@ -152,6 +164,9 @@ local function refresh(page)
 	local db = ns.db
 	local sc, gm = page.screen, page.game
 	sc.menu.value:SetText(math.floor((db.ui.scale or 1) * 100 + 0.5) .. "%")
+	sc.tipSize.value:SetText(math.floor((db.ui.tipScale or 1) * 100 + 0.5) .. "%")
+	sc.tipSize.minus:SetOff((db.ui.tipScale or 1) <= 1)
+	sc.tipSize.plus:SetOff((db.ui.tipScale or 1) >= 1.6)
 	for _, c in ipairs(sc.checks) do c:Refresh() end
 	sc.help:SetText(string.format(
 		"• /bih : 메뉴 열기·닫기   • /bih bar : 전투 창 보이기·숨기기\n" ..
